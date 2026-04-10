@@ -1,0 +1,171 @@
+/* General Page Styling */
+body {
+    margin: 0;
+    padding: 20px 0; /* Removed side padding for better mobile control */
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #FFD1DC, #E6E6FA); /* Pastel Pink to Violet */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #333;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+/* Hide elements initially */
+.hidden {
+    display: none !important;
+}
+
+/* Balloon Styling */
+#balloon-section {
+    margin-top: 30vh; /* Uses viewport height to center better on phones */
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+#balloon-section:active {
+    transform: scale(0.9);
+}
+#balloon {
+    font-size: 80px; /* Slightly smaller for mobile */
+    animation: float 2s ease-in-out infinite alternate;
+}
+.instruction {
+    color: #666;
+    font-style: italic;
+}
+@keyframes float {
+    from { transform: translateY(0px); }
+    to { transform: translateY(-20px); }
+}
+
+/* Card Styling (Stripes and Red Border) */
+#card-section {
+    margin-top: 5vh;
+    width: 90%; /* This is the key for mobile aspect ratio */
+    max-width: 400px; /* Stops it from getting too big on desktop */
+    display: flex;
+    justify-content: center;
+    animation: popIn 0.5s ease-out;
+}
+.card-background {
+    background: repeating-linear-gradient(
+      90deg,
+      #ffffff,
+      #ffffff 15px,
+      #4ca3dd 15px,
+      #4ca3dd 20px
+    );
+    padding: 12px; /* Slightly less padding for small screens */
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    width: 100%;
+    box-sizing: border-box;
+}
+.card-inner {
+    background-color: #fdfaf6;
+    border: 4px solid #e74c3c;
+    border-radius: 8px;
+    padding: 30px 15px; /* Adjusted padding */
+    position: relative;
+    text-align: center;
+}
+.bow {
+    position: absolute;
+    top: -20px;
+    left: -15px;
+    font-size: 45px;
+}
+.small-text {
+    color: #e74c3c;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin: 0;
+    font-size: 14px;
+}
+.big-red-text {
+    color: #e74c3c;
+    font-size: 45px; /* Smaller so "BIRTHDAY" doesn't wrap on thin phones */
+    margin: 5px 0;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+}
+.president-text {
+    font-style: italic;
+    font-weight: bold;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+/* Long Message Styling */
+#message-section {
+    margin-top: 20px;
+    width: 90%; /* Fits phone width beautifully */
+    max-width: 400px;
+    background-color: rgba(255, 255, 255, 0.6);
+    border: 2px dashed #b19cd9;
+    padding: 15px;
+    border-radius: 15px;
+    line-height: 1.5;
+    font-size: 15px; /* Very readable on mobile */
+    box-sizing: border-box;
+    text-align: center;
+    animation: fadeIn 1s ease-in;
+}
+
+/* Envelope and Treat Styling */
+#envelope-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    text-align: center;
+    cursor: pointer;
+    animation: bounceIn 1s;
+    z-index: 10;
+}
+#envelope {
+    font-size: 50px;
+}
+.instruction-small {
+    margin: 0;
+    font-size: 12px;
+    color: #666;
+}
+#treat-message {
+    position: fixed;
+    bottom: 20px;
+    left: 50%; /* Center it on mobile */
+    transform: translateX(-50%);
+    width: 85%;
+    max-width: 350px;
+    background: white;
+    padding: 15px;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    font-weight: bold;
+    color: #d2527f;
+    text-align: center;
+    animation: popUpCenter 0.4s ease-out;
+    box-sizing: border-box;
+    z-index: 20;
+}
+
+/* Animations */
+@keyframes popIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+@keyframes fadeIn {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes bounceIn {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-20px); }
+    60% { transform: translateY(-10px); }
+}
+@keyframes popUpCenter {
+    0% { transform: translate(-50%, 20px); opacity: 0; }
+    100% { transform: translate(-50%, 0); opacity: 1; }
+}
